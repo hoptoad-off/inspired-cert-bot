@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# participant lists contain personal data — never commit
+data/
+*.xlsx
+output/
+.railway-token
