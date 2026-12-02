@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import sys
 import tempfile
 from pathlib import Path
 
@@ -146,7 +147,7 @@ async def fallback(message: Message) -> None:
 
 
 async def main() -> None:
-    logging.basicConfig(level=logging.INFO)
+    logging.basicConfig(level=logging.INFO, stream=sys.stdout)  # Railway marks stderr as errors
     if not BOT_TOKEN:
         raise SystemExit("BOT_TOKEN is not set — put the token from @BotFather into .env")
     db.migrate_sync()
